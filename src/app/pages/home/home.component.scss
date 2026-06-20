@@ -1,0 +1,429 @@
+.hero-slider-section {
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+.slider-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.slider-track {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  transition: transform .8s ease-in-out;
+}
+
+.slide {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.slide img {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  animation: zoomImage 8s linear infinite;
+}
+
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 1;
+}
+
+.slide-content {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 8%;
+  transform: translateY(-50%);
+  color: white;
+  animation: fadeUp 1s ease;
+}
+
+.slide-content h1 {
+  font-size: 70px;
+  margin-bottom: 15px;
+  color: gold;
+}
+
+.slide-content p {
+  font-size: 24px;
+  margin-bottom: 25px;
+}
+
+.slide-content button {
+  padding: 14px 35px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(135deg, gold, orange);
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.slide-content button:hover {
+  transform: scale(1.08);
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 3;
+  backdrop-filter: blur(8px);
+  transition: .3s;
+}
+
+.nav-btn:hover {
+  background: gold;
+  color: black;
+}
+
+.prev-btn {
+  left: 20px;
+}
+
+.next-btn {
+  right: 20px;
+}
+
+@keyframes fadeUp {
+
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+@keyframes zoomImage {
+
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.1);
+  }
+
+}
+
+@media(max-width:768px){
+
+  .slider-wrapper{
+    height: 70vh;
+  }
+
+  .slide img{
+    height: 70vh;
+  }
+
+  .slide-content{
+    left: 5%;
+    width: 90%;
+  }
+
+  .slide-content h1{
+    font-size: 34px;
+  }
+
+  .slide-content p{
+    font-size: 16px;
+  }
+
+  .slide-content button{
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+
+  .nav-btn{
+    width: 45px;
+    height: 45px;
+    font-size: 22px;
+  }
+
+}
+.products-section{
+  background:#111;
+  padding:70px 20px;
+}
+
+.section-title{
+  text-align:center;
+  color:gold;
+  font-size:48px;
+  margin-bottom:50px;
+  font-weight:700;
+}
+
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.product-card{
+  background:white;
+  border-radius:25px;
+  overflow:hidden;
+  transition:.4s;
+  box-shadow:0 15px 40px rgba(0,0,0,.35);
+  animation:fadeUp .8s ease;
+}
+
+.product-card:hover{
+  transform:translateY(-12px);
+}
+
+.image-box{
+  width:100%;
+  height:280px;
+  overflow:hidden;
+}
+
+.image-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.product-card:hover img{
+  transform:scale(1.1);
+}
+
+.product-info{
+  padding:20px;
+  text-align:center;
+}
+
+.product-info h3{
+  font-size:24px;
+  margin-bottom:12px;
+}
+
+.product-info p{
+  font-size:24px;
+  color:#d4a017;
+  font-weight:bold;
+  margin-bottom:18px;
+}
+
+.product-info button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,gold,orange);
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.product-info button:hover{
+  transform:scale(1.04);
+}
+
+@keyframes fadeUp{
+
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+@media(max-width:768px){
+
+  .section-title{
+    font-size:32px;
+  }
+
+  .image-box{
+    height:230px;
+  }
+
+}
+.jewellery-section{
+  background:#111;
+  padding:70px 20px;
+  overflow:hidden;
+}
+
+.main-title{
+  text-align:center;
+  color:gold;
+  font-size:48px;
+  margin-bottom:50px;
+  font-weight:700;
+  animation:titleDown 1s ease;
+}
+
+.product-row{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:25px;
+}
+
+.jewel-card{
+  background:white;
+  border-radius:24px;
+  overflow:hidden;
+  transition:.4s;
+  box-shadow:0 15px 40px rgba(0,0,0,.35);
+  animation:fadeUp .8s ease;
+  position:relative;
+}
+
+.jewel-card:hover{
+  transform:translateY(-12px);
+}
+
+.image-box{
+  width:100%;
+  height:260px;
+  overflow:hidden;
+}
+
+.image-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.jewel-card:hover img{
+  transform:scale(1.1);
+}
+
+.content{
+  padding:20px;
+  text-align:center;
+}
+
+.content h2{
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.content p{
+  color:#d4a017;
+  font-size:24px;
+  font-weight:bold;
+  margin-bottom:18px;
+}
+
+.content button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,gold,orange);
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.content button:hover{
+  transform:scale(1.05);
+}
+
+@keyframes fadeUp{
+
+  from{
+    opacity:0;
+    transform:translateY(50px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+@keyframes titleDown{
+
+  from{
+    opacity:0;
+    transform:translateY(-40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+@media(max-width:1200px){
+
+  .product-row{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+}
+
+@media(max-width:768px){
+
+  .main-title{
+    font-size:32px;
+  }
+
+  .product-row{
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+  }
+
+  .image-box{
+    height:190px;
+  }
+
+  .content h2{
+    font-size:18px;
+  }
+
+  .content p{
+    font-size:20px;
+  }
+
+}
+
+@media(max-width:500px){
+
+  .product-row{
+    grid-template-columns:1fr;
+  }
+
+}

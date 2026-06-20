@@ -1,0 +1,185 @@
+<section class="checkout-page">
+  <div class="container">
+    <h1 class="title">Checkout</h1>
+
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="checkout-box">
+
+          <form [formGroup]="checkoutForm">
+
+            <div class="row">
+
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Full Name"
+                  formControlName="name"
+                />
+
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    checkoutForm.get('name')?.touched &&
+                    checkoutForm.get('name')?.invalid
+                  "
+                >
+                  Name is required
+                </small>
+              </div>
+
+              <div class="col-md-6">
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Email Address"
+                  formControlName="email"
+                />
+
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    checkoutForm.get('email')?.touched &&
+                    checkoutForm.get('email')?.invalid
+                  "
+                >
+                  Valid email required
+                </small>
+              </div>
+
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Phone Number"
+                  formControlName="phone"
+                />
+
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    checkoutForm.get('phone')?.touched &&
+                    checkoutForm.get('phone')?.invalid
+                  "
+                >
+                  Valid phone number required
+                </small>
+              </div>
+
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="City"
+                  formControlName="city"
+                />
+
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    checkoutForm.get('city')?.touched &&
+                    checkoutForm.get('city')?.invalid
+                  "
+                >
+                  City is required
+                </small>
+              </div>
+
+              <div class="col-12">
+                <textarea
+                  class="form-control"
+                  placeholder="Full Address"
+                  formControlName="address"
+                ></textarea>
+
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    checkoutForm.get('address')?.touched &&
+                    checkoutForm.get('address')?.invalid
+                  "
+                >
+                  Address is required
+                </small>
+              </div>
+
+            </div>
+
+            <div class="payment-box">
+
+              <h4>Select Payment Method</h4>
+
+              <label class="payment-option">
+                <input
+                  type="radio"
+                  value="Cash on Delivery"
+                  formControlName="payment"
+                />
+                Cash on Delivery
+              </label>
+
+              <label class="payment-option">
+                <input
+                  type="radio"
+                  value="UPI Payment"
+                  formControlName="payment"
+                />
+                UPI Payment
+              </label>
+
+              <label class="payment-option">
+                <input
+                  type="radio"
+                  value="Credit Card"
+                  formControlName="payment"
+                />
+                Credit / Debit Card
+              </label>
+
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="summary-box">
+
+          <h3>Order Summary</h3>
+
+          <div class="summary-line">
+            <span>Gold Necklace</span>
+            <span>₹34,999</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Diamond Ring</span>
+            <span>₹18,999</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Delivery</span>
+            <span>Free</span>
+          </div>
+
+          <hr />
+
+          <div class="summary-line summary-total">
+            <span>Total</span>
+            <span>₹53,998</span>
+          </div>
+
+          <button
+            class="place-btn"
+            (click)="placeOrder()"
+          >
+            Place Order
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

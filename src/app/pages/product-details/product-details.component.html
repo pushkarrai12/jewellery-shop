@@ -1,0 +1,79 @@
+
+<section class="details-page">
+  <div class="container">
+    <button class="back-btn" routerLink="/products">← Back to Products</button>
+
+    <div class="row details-box">
+      <div class="col-md-6">
+        <div class="main-img-box">
+          <img [src]="selectedImage" class="main-img" />
+        </div>
+
+        <div class="thumbs">
+          <img
+            *ngFor="let img of product.images"
+            [src]="img"
+            (click)="changeImage(img)"
+            [class.active]="selectedImage === img"
+          />
+        </div>
+      </div>
+
+      <div class="col-md-6 info-box">
+        <span class="tag">{{ product.category }}</span>
+        <h1>{{ product.name }}</h1>
+
+        <div class="rating">★★★★★ <span>(125 Reviews)</span></div>
+
+        <h2>
+          ₹{{ product.price }}
+          <del>₹{{ product.oldPrice }}</del>
+        </h2>
+
+        <p class="discount">{{ product.discount }}% OFF Today</p>
+
+        <p class="desc">
+          {{ product.description }}
+        </p>
+
+        <ul class="features">
+          <li>✔ Hallmark Certified</li>
+          <li>✔ Premium Quality Jewellery</li>
+          <li>✔ Free Delivery Available</li>
+          <li>✔ Easy Return Policy</li>
+        </ul>
+
+        <div class="qty-box">
+          <button (click)="decreaseQty()">-</button>
+          <span>{{ quantity }}</span>
+          <button (click)="increaseQty()">+</button>
+        </div>
+
+        <div class="buttons">
+          <button class="cart-btn" (click)="addToCart()">Add to Cart</button>
+          <button class="buy-btn" (click)="buyNow()">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="related-title">Related Jewellery</h2>
+
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-4 col-sm-6" *ngFor="let item of relatedProducts">
+        <div class="related-card">
+  <img [src]="item.image" />
+  <h5>{{ item.name }}</h5>
+  <p>₹{{ item.price }}</p>
+
+  <!-- YAHAN -->
+ <button class="btn btn-warning">
+  View Details
+</button>
+ 
+
+</div>
+      </div>
+    </div>
+  </div>
+
+</section>

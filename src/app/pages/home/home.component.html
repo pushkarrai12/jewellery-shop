@@ -1,0 +1,166 @@
+<section class="hero-slider-section">
+
+  <div class="slider-wrapper">
+
+    <div
+      class="slider-track"
+      [style.transform]="'translateX(-' + currentSlide * 100 + '%)'"
+    >
+
+      <!-- SLIDE 1 -->
+      <div class="slide">
+
+        <img
+          src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1600&auto=format&fit=crop"
+        >
+
+        <div class="slide-content">
+          <h1>Luxury Gold Jewellery</h1>
+          <p>New Collection 2026</p>
+
+          <button>
+            Shop Now
+          </button>
+        </div>
+
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="slide">
+
+       <img
+  src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?q=80&w=1600&auto=format&fit=crop"
+>
+
+        <div class="slide-content">
+          <h1>Diamond Ring Collection</h1>
+          <p>Premium Wedding Design</p>
+
+          <button>
+            Explore
+          </button>
+        </div>
+
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="slide">
+<img
+  src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1600&auto=format&fit=crop"
+>
+       
+
+        <div class="slide-content">
+          <h1>Silver Jewellery</h1>
+          <p>Stylish Modern Look</p>
+
+          <button>
+            Buy Now
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- BUTTON -->
+
+    <button
+      class="nav-btn prev-btn"
+      (click)="prevSlide()"
+    >
+      ❮
+    </button>
+
+    <button
+      class="nav-btn next-btn"
+      (click)="nextSlide()"
+    >
+      ❯
+    </button>
+
+  </div>
+
+</section>
+<section class="products-section">
+
+  <div class="container">
+
+    <h1 class="section-title">
+      Jewellery Collection
+    </h1>
+
+    <div class="products-grid">
+
+      <div
+        class="product-card"
+        *ngFor="let item of products"
+      >
+
+        <div class="image-box">
+          <img [src]="item.image">
+        </div>
+
+        <div class="product-info">
+
+          <h3>
+            {{ item.name }}
+          </h3>
+
+          <p>
+            {{ item.price }}
+          </p>
+
+         <button (click)="addToCart(item)">
+  Add To Cart
+</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+<section class="jewellery-section">
+
+  <div class="container">
+
+    <h1 class="main-title">
+      Jewellery Collection
+    </h1>
+
+    <div class="product-row">
+
+      <div
+        class="jewel-card"
+        *ngFor="let item of jewelleryProducts"
+      >
+
+        <div class="image-box">
+          <img [src]="item.image">
+        </div>
+
+        <div class="content">
+
+          <h2>
+            {{ item.name }}
+          </h2>
+
+          <p>
+            {{ item.price }}
+          </p>
+<button type="button" (click)="addToCart(item)">
+  Add To Cart
+</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,68 @@
+
+<section class="cart-page">
+  <div class="container">
+    <h1>Shopping Cart</h1>
+
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="cart-item" *ngFor="let item of cartItems">
+          <img [src]="item.image" />
+
+          <div class="item-info">
+            <h4>{{ item.name }}</h4>
+            <p>{{ item.category }}</p>
+            <h5>₹{{ item.price }}</h5>
+          </div>
+
+          <div class="qty">
+            <button (click)="decreaseQty(item)">-</button>
+            <span>{{ item.qty }}</span>
+            <button (click)="increaseQty(item)">+</button>
+          </div>
+
+          <button class="remove" (click)="removeItem(item)">Remove</button>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="summary">
+          <h3>Order Summary</h3>
+
+          <div class="line">
+            <span>Subtotal</span>
+            <b>₹{{ subtotal() }}</b>
+          </div>
+
+          <div class="line">
+            <span>Discount</span>
+            <b>₹{{ discount }}</b>
+          </div>
+
+          <div class="line">
+            <span>Delivery</span>
+            <b>Free</b>
+          </div>
+
+          <input
+            type="text"
+            placeholder="Enter coupon code"
+            [(ngModel)]="couponCode"
+          />
+
+          <button class="coupon-btn" (click)="applyCoupon()">Apply Coupon</button>
+
+          <hr />
+
+          <div class="line total">
+            <span>Total</span>
+            <b>₹{{ total() }}</b>
+          </div>
+<button class="checkout-btn" routerLink="/checkout">
+  Proceed to Checkout
+</button>
+       
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

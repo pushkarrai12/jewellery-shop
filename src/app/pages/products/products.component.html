@@ -1,0 +1,72 @@
+<section class="jewellery-page">
+  <div class="overlay"></div>
+
+  <div class="container content">
+    <div class="text-center mb-5">
+      <h1 class="title">Luxury Jewellery Collection</h1>
+      <p class="subtitle">Rings, Necklace, Bangles, Kada, Earrings & More</p>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-md-6 mb-3">
+        <input
+          type="text"
+          class="form-control search-box"
+          placeholder="Search jewellery..."
+          [(ngModel)]="searchText"
+        />
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <select class="form-select search-box" [(ngModel)]="selectedCategory">
+          <option value="All">All Jewellery</option>
+          <option *ngFor="let cat of categories" [value]="cat">
+            {{ cat }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div
+        class="col-lg-3 col-md-4 col-sm-6"
+        *ngFor="let product of filteredProducts()"
+      >
+        <div class="product-card">
+          <div class="discount">{{ product.discount }}% OFF</div>
+
+          <img [src]="product.image" [alt]="product.name" />
+
+          <div class="card-body">
+            <h5>{{ product.name }}</h5>
+            <p>{{ product.category }}</p>
+
+            <div class="price">
+              ₹{{ product.price }}
+              <span>₹{{ product.oldPrice }}</span>
+            </div>
+
+           <div class="d-flex gap-2">
+
+  <button
+    class="btn btn-dark w-50"
+    [routerLink]="['/product-details']"
+  >
+    View Details
+  </button>
+
+  <button
+    class="btn btn-warning w-50"
+    (click)="addToCart(product)"
+  >
+    Add to Cart
+  </button>
+
+  
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

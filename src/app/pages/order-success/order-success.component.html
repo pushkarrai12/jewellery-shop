@@ -1,0 +1,22 @@
+<section class="success-page">
+  <div class="success-card">
+    <div class="checkmark">✓</div>
+
+    <h1>Order Placed Successfully!</h1>
+    <p>Your jewellery order has been confirmed.</p>
+
+    <div class="order-info">
+      <p><b>Order ID:</b> {{ orderId }}</p>
+      <p><b>Delivery:</b> {{ deliveryDate }}</p>
+      <p><b>Total Amount:</b> ₹{{ totalAmount }}</p>
+      <p><b>Payment:</b> {{ paymentMethod }}</p>
+    </div>
+
+    <div class="buttons">
+   <button routerLink="/products">Continue Shopping</button>Z
+      <button class="track" (click)="trackOrder()">
+    Track Order
+  </button>
+    </div>
+  </div>
+</section>

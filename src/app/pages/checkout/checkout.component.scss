@@ -1,0 +1,145 @@
+.checkout-page {
+  min-height: 100vh;
+  padding: 70px 0;
+  background: linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)),
+  url("https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1600&q=80")
+  center/cover fixed;
+}
+
+.checkout-box {
+  background: #fff;
+  border-radius: 30px;
+  padding: 35px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.4);
+  animation: fadeUp .8s ease;
+}
+
+.title {
+  text-align: center;
+  color: #ffd700;
+  font-weight: 900;
+  margin-bottom: 35px;
+  font-size: 42px;
+}
+
+.form-control {
+  height: 52px;
+  border-radius: 15px;
+  border: 2px solid #ddd;
+  margin-bottom: 20px;
+  padding-left: 18px;
+  font-size: 16px;
+}
+
+.form-control:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 10px rgba(212,175,55,.4);
+}
+
+textarea.form-control {
+  height: 120px;
+  padding-top: 15px;
+  resize: none;
+}
+
+.payment-box {
+  background: #f9f4df;
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.payment-box h4 {
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+  font-weight: 700;
+}
+
+.summary-box {
+  background: #111;
+  color: #fff;
+  border-radius: 25px;
+  padding: 30px;
+  height: 100%;
+  animation: fadeRight .8s ease;
+}
+
+.summary-box h3 {
+  color: #ffd700;
+  font-weight: 900;
+  margin-bottom: 25px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0;
+  font-size: 17px;
+}
+
+.summary-total {
+  font-size: 24px;
+  color: #ffd700;
+  font-weight: 900;
+}
+
+.place-btn {
+  width: 100%;
+  border: none;
+  border-radius: 30px;
+  padding: 15px;
+  margin-top: 25px;
+  font-size: 18px;
+  font-weight: 900;
+  background: linear-gradient(45deg, #d4af37, #ffdf70);
+  color: #000;
+  transition: .4s;
+}
+
+.place-btn:hover {
+  transform: translateY(-5px);
+  background: #fff;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media(max-width: 768px) {
+  .title {
+    font-size: 30px;
+  }
+
+  .checkout-box {
+    padding: 22px;
+  }
+
+  .summary-box {
+    margin-top: 25px;
+  }
+}

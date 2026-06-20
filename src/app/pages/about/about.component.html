@@ -1,0 +1,152 @@
+<!-- HERO SECTION -->
+
+<section class="about-hero">
+
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+
+    <h1>
+      Luxury Jewellery Collection
+    </h1>
+
+    <p>
+      Premium Gold & Silver Jewellery
+    </p>
+
+    <button>
+      Explore Collection
+    </button>
+
+  </div>
+
+</section>
+
+
+
+
+
+<!-- ABOUT COMPANY -->
+
+<section class="about-company">
+
+  <div class="container about-grid">
+
+    <div class="about-image">
+
+      <img
+        src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1200&auto=format&fit=crop"
+      >
+
+    </div>
+
+    <div class="about-text">
+
+      <h2>
+        About Our Jewellery Shop
+      </h2>
+
+      <p>
+        We provide premium quality gold, silver
+        and diamond jewellery with modern luxury
+        designs. Trusted by thousands of customers.
+      </p>
+
+      <button>
+        Read More
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+
+<!-- FEATURES -->
+
+<section class="features-section">
+
+  <div class="container">
+
+    <h2 class="section-title">
+      Why Choose Us
+    </h2>
+
+    <div class="features-grid">
+
+      <div
+        class="feature-card"
+        *ngFor="let item of features"
+      >
+
+        <div class="icon">
+          {{ item.icon }}
+        </div>
+
+        <h3>
+          {{ item.title }}
+        </h3>
+
+        <p>
+          {{ item.desc }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+
+<!-- STATS -->
+
+<section class="stats-section">
+
+  <div class="container stats-grid">
+
+    <div
+      class="stat-card"
+      *ngFor="let item of stats"
+    >
+
+      <h1>
+        {{ item.number }}
+      </h1>
+
+      <p>
+        {{ item.title }}
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+
+<!-- GOOGLE MAP -->
+
+<section class="map-section">
+
+  <h2>
+    Our Shop Location
+  </h2>
+
+  <iframe
+    src="https://www.google.com/maps?q=Varanasi%20Uttar%20Pradesh&output=embed"
+    loading="lazy">
+  </iframe>
+
+</section>

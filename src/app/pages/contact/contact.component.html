@@ -1,0 +1,118 @@
+<section class="contact-hero container-fluid">
+  <div class="dark-layer"></div>
+
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+
+    <div class="contact-box col-lg-6 col-md-8 col-12">
+
+      <h1 class="text-center mb-2">Jewellery Contact Form</h1>
+
+      <p class="text-center text-light mb-4">
+        Contact us for jewellery order & custom design
+      </p>
+
+      <form
+        class="row g-3"
+        [formGroup]="contactForm"
+        (ngSubmit)="submitForm()"
+      >
+
+        <div class="col-12">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Full Name"
+            formControlName="name"
+          >
+        </div>
+
+        <div class="col-md-6">
+          <input
+            type="email"
+            class="form-control"
+            placeholder="Email Address"
+            formControlName="email"
+          >
+        </div>
+
+        <div class="col-md-6">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Mobile Number"
+            formControlName="phone"
+          >
+        </div>
+
+        <div class="col-12">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Your Location"
+            formControlName="location"
+          >
+        </div>
+
+        <div class="col-12">
+          <select
+            class="form-select"
+            formControlName="service"
+          >
+            <option value="">Select Service</option>
+            <option>Gold Jewellery</option>
+            <option>Silver Jewellery</option>
+            <option>Diamond Ring</option>
+            <option>Custom Jewellery</option>
+          </select>
+        </div>
+
+        <div class="col-12">
+          <textarea
+            class="form-control"
+            rows="4"
+            placeholder="Your Message"
+            formControlName="message"
+          ></textarea>
+        </div>
+
+        <div class="col-12">
+          <button
+            type="submit"
+            class="btn submit-btn w-100"
+          >
+            Submit
+          </button>
+        </div>
+
+        <div class="col-12">
+          <button
+            type="button"
+            class="btn whatsapp-btn w-100"
+            (click)="sendWhatsApp()"
+          >
+            💬 WhatsApp Now
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<section class="map-section container-fluid py-5">
+  <div class="container">
+
+    <h2 class="text-center mb-4">
+      Our Shop Location
+    </h2>
+
+    <div class="ratio ratio-16x9">
+      <iframe
+        src="https://www.google.com/maps?q=Varanasi%20Uttar%20Pradesh&output=embed"
+        loading="lazy">
+      </iframe>
+    </div>
+
+  </div>
+</section>
